@@ -1,0 +1,36 @@
+{
+  "name": "clap_switch",
+  "description": "a clap switch. Clap twice and the light toggles.",
+  "synthetic": true,
+  "sketch": "clap_switch.ino",
+  "driver": "replay/driver.cpp",
+  "binary": "../../build/clap_switch_replay",
+  "train": [
+    "tapes/train/*.tape"
+  ],
+  "unseen": [
+    "tapes/unseen/*.tape"
+  ],
+  "score": {
+    "mode": "event",
+    "detect": "toggle",
+    "expect": "expect",
+    "before_ms": 2500,
+    "after_ms": 100,
+    "tol_ms": 20
+  },
+  "evidence": {
+    "notes": "note",
+    "context": "scene",
+    "level": {
+      "stream": "mic",
+      "scale": 255
+    }
+  },
+  "viewer": {
+    "truth_one": "double clap",
+    "truth_many": "double claps",
+    "truth_row": "real double claps",
+    "caught": "Double claps caught"
+  }
+}
