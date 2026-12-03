@@ -1,4 +1,4 @@
-# replaybench: build the example replays and run the tests.
+# replay32: build the example replays and run the tests.
 #
 #   make            build the clap_switch replay and device simulator
 #   make test       round-trip and fidelity self-test (tests/selftest.py)

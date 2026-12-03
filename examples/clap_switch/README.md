@@ -1,8 +1,8 @@
 # clap_switch
 
-Clap twice to toggle a light. A complete replaybench example: the sketch
+Clap twice to toggle a light. A complete replay32 example: the sketch
 records on the board, `replay/driver.cpp` replays the same sketch on a PC,
-and `replaybench.json` tells `rbtune` how to score and tune it.
+and `replay32.json` tells `rbtune` how to score and tune it.
 
 ## Hardware
 

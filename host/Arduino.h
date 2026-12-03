@@ -1,4 +1,4 @@
-// replaybench host shim — the subset of the Arduino / ESP32 core a sketch
+// replay32 host shim — the subset of the Arduino / ESP32 core a sketch
 // needs to compile and run on a PC.  Time is virtual: millis() is the replay
 // clock and delay() advances it, delivering any recorded events that fall
 // inside the delay (on the device those callbacks run concurrently).

@@ -1,6 +1,6 @@
 // clap_switch: clap twice to toggle a light.
 //
-// A complete replaybench example.  The board records what the microphone
+// A complete replay32 example.  The board records what the microphone
 // heard, what the sketch decided and what you meant; the PC replays this
 // same file and tunes the four knobs below against those recordings.
 //
@@ -22,7 +22,7 @@
 //
 // Replaying and tuning: see README.md in this folder.
 
-#include <replaybench.h>
+#include <replay32.h>
 
 // ── pins ─────────────────────────────────────────────────────────────
 #ifndef ENV_PIN

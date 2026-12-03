@@ -1,12 +1,12 @@
-# replaybench: notes for Claude Code
+# replay32: notes for Claude Code
 
-replaybench records a sketch's inputs, decisions and truth on the board
+replay32 records a sketch's inputs, decisions and truth on the board
 (tapes), compiles the same `.ino` for the PC, and replays the tapes through
 it. `tools/rbtune.py` runs the tuning loop; you can drive it.
 
 ## Tuning a project ("tune the clap switch", "make the detector better")
 
-Work in the folder that has `replaybench.json` (e.g. `examples/clap_switch`).
+Work in the folder that has `replay32.json` (e.g. `examples/clap_switch`).
 `T = python3 <repo>/tools/rbtune.py`.
 
 1. `T init`: builds the replay, lists the knobs and their ranges, scores
@@ -40,7 +40,7 @@ the playable record of the run.
 ### Rules
 
 - Do not edit tapes, the truth in them, or the `score` settings in
-  `replaybench.json` to make numbers look better. If you think the scoring
+  `replay32.json` to make numbers look better. If you think the scoring
   window is wrong, say why and ask.
 - Stay inside the knob ranges declared in `RB_KNOB(...)`. They are the
   author's limits.
@@ -63,7 +63,7 @@ causes are:
   often, or raise `RB_QUEUE_LEN`);
 - float differences: build with `-ffp-contract=off` (rbtune does).
 
-## Working on replaybench itself
+## Working on replay32 itself
 
 - `make` builds the example replay and device simulator into `build/`;
   `make test` runs `tests/selftest.py` (fidelity, round trip, knobs, scorer,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""replaybench self-test.  Run `make test` (it builds first), or:
+"""replay32 self-test.  Run `make test` (it builds first), or:
 
     python3 tests/selftest.py [--build build] [--strict-tapes]
 
@@ -119,10 +119,11 @@ def main():
         check(bad.returncode == 2 and "unknown knob" in bad.stderr, "unknown knobs are refused")
 
         print("4. scorer")
-        write(os.path.join(tmp, "ev.tape"),
+        os.makedirs(os.path.join(tmp, "ev dir"))         # a path with a space in it
+        write(os.path.join(tmp, "ev dir", "ev.tape"),
               "@rb 0 knobs A=1\n@rb 1000 det x\n@rb 1500 exp y\n@rb 5000 det x\n@rb 9000 exp y\n@rb 9050 det x\n")
         write(os.path.join(tmp, "ev.out"),
-              "@rb 0 meta replay tape=" + os.path.join(tmp, "ev.tape") + " label=t\n@rb 0 knobs A=1\n"
+              "@rb 0 meta replay label=t tape=" + os.path.join(tmp, "ev dir", "ev.tape") + "\n@rb 0 knobs A=1\n"
               "@rb 1000 det x\n@rb 3000 det x\n@rb 9040 det x\n")
         cfg = dict(rbscore.DEFAULTS, detect="det", expect="exp", before_ms=1000, after_ms=100, tol_ms=20)
         r = rbscore.score(rbscore.load(os.path.join(tmp, "ev.out")), cfg)
@@ -132,7 +133,7 @@ def main():
         write(os.path.join(tmp, "st.tape"),
               "@rb 0 exp a\n@rb 0 sel a\n@rb 4000 exp b\n@rb 4200 sel b\n@rb 8000 exp -\n@rb 9000 sel -\n")
         write(os.path.join(tmp, "st.out"),
-              "@rb 0 meta replay tape=" + os.path.join(tmp, "st.tape") + " label=s\n"
+              "@rb 0 meta replay label=s tape=" + os.path.join(tmp, "st.tape") + "\n"
               "@rb 100 sel a\n@rb 5000 sel b\n@rb 5300 sel a\n@rb 5600 sel b\n@rb 9000 sel -\n")
         cfg = dict(rbscore.DEFAULTS, mode="state", detect="sel", expect="exp", hold_ms=1500)
         r = rbscore.score(rbscore.load(os.path.join(tmp, "st.out")), cfg)
@@ -142,7 +143,7 @@ def main():
         print("5. rbtune")
         proj = os.path.join(tmp, "clap_switch")
         shutil.copytree(EX, proj, ignore=shutil.ignore_patterns(".rbtune"))
-        cfgp = os.path.join(proj, "replaybench.json")
+        cfgp = os.path.join(proj, "replay32.json")
         with open(cfgp, encoding="utf-8") as f:
             pc = json.load(f)
         pc["binary"] = os.path.join(tmp, "replay-bin")

@@ -1,4 +1,4 @@
-// replaybench: record a sketch's inputs on the board, replay the same code
+// replay32: record a sketch's inputs on the board, replay the same code
 // on a PC.  Include this one header in your sketch.
 //
 //   rb_record.h  rb::start / rb::bytes / rb::text / rb::flush ...  the recorder

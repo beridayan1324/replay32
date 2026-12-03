@@ -1,4 +1,4 @@
-// replaybench host runtime — see rb_host.h.
+// replay32 host runtime — see rb_host.h.
 #include "rb_host.h"
 
 #include <algorithm>

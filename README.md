@@ -1,4 +1,4 @@
-# replaybench
+# replay32
 
 **Record your Arduino / ESP32 sketch once on the real board. Replay the same
 firmware on your PC in milliseconds. Tune it there, flash once.**
@@ -9,7 +9,7 @@ change a constant, compile, flash, go and test it by hand, read the logs,
 repeat. Every try costs minutes, and you never test two versions on exactly
 the same situation.
 
-replaybench records what the board sensed, what it decided and what you
+replay32 records what the board sensed, what it decided and what you
 meant, into a plain text **tape**. Then it compiles your **real `.ino`**
 for the PC and replays the tape through it. You can try a change against a
 whole afternoon of recordings in a fraction of a second, see every wrong
@@ -56,7 +56,7 @@ Needs a C++17 compiler (g++ or clang; on Windows MSYS2's MinGW g++) and
 Python 3.9+. No Python packages.
 
 ```sh
-git clone https://github.com/OWNER/replaybench && cd replaybench
+git clone https://github.com/beridayan1324/replay32 && cd replay32
 make test                       # builds the example, runs the self-test
 cd examples/clap_switch
 python3 ../../tools/rbtune.py init      # score today's settings
@@ -69,7 +69,7 @@ Or open the folder in Claude Code and ask it to *"tune the clap switch"*.
 
 ## The workflow
 
-This is the loop replaybench was built around. It was first used on a real
+This is the loop replay32 was built around. It was first used on a real
 product (see [Origin](#origin)).
 
 1. **Record** sessions on the board: normal use, the hard cases, and truth
@@ -101,7 +101,7 @@ everything before it is hardware.
 **2. Record at the seam, and record your decisions.**
 
 ```cpp
-#include <replaybench.h>
+#include <replay32.h>
 
 RB_KNOB(float, THRESHOLD, 0.30, 0.05, 0.80);    // type, name, default, min, max
 
@@ -139,14 +139,14 @@ int main(int argc, char** argv) {
 `arduino-cli monitor -p COM5 -c baudrate=115200 > tapes/train/evening.tape`
 (or `pio device monitor`, PuTTY logging, ...).
 
-**5. Describe the project** in a `replaybench.json` (sketch, driver, tape
+**5. Describe the project** in a `replay32.json` (sketch, driver, tape
 folders, which streams are decisions and truth), then run `rbtune.py init`.
 
 ## Tools
 
 | | |
 |---|---|
-| `src/replaybench.h` | the Arduino library: recorder (`rb::bytes`, `rb::text`, `rb::flush`, `rb::blob`) and knobs (`RB_KNOB`, `rb::printKnobs`). Header-only, ISR/task safe, works on AVR and ESP32 |
+| `src/replay32.h` | the Arduino library: recorder (`rb::bytes`, `rb::text`, `rb::flush`, `rb::blob`) and knobs (`RB_KNOB`, `rb::printKnobs`). Header-only, ISR/task safe, works on AVR and ESP32 |
 | `host/` | the PC side: an Arduino/ESP32 core shim on a virtual clock (`millis`, `delay`, `Serial`, `Preferences`, pins), the tape reader and `rb_replay.h`, the standard driver (`--knob`, `--list-knobs`, `--out`) |
 | `tools/rbtune.py` | the tuning loop: `init`, `report`, `try`, `status`, `check`, `compare`, `diff [--apply]`, `view` |
 | `tools/rbscore.py` | scores replays against truth and the board: event mode (moments: "toggle now") and state mode (states: "mode = heating"), side-by-side tables for A/B |
@@ -188,10 +188,10 @@ sometimes a shim for a core function the host side does not have yet
 
 ## Origin
 
-replaybench was extracted from **Zeus**, a smart ring that lets you control
+replay32 was extracted from **Zeus**, a smart ring that lets you control
 the lights in a room by pointing at them. Its firmware was tuned by
 flashing, walking around the room and reading logs, which took hours per
-idea. With replaybench:
+idea. With replay32:
 
 - a 21-minute recorded session replays in about a tenth of a second;
 - the replay agreed with the real device **99% of the time** and matched

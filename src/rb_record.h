@@ -1,4 +1,4 @@
-// replaybench: firmware recorder (Arduino, header-only)
+// replay32: firmware recorder (Arduino, header-only)
 //
 // Records the inputs a sketch receives (sensor samples, radio packets, button
 // presses, serial commands) and the decisions it makes, with their millis()
@@ -20,7 +20,7 @@
 // replay can tell that its input is incomplete.
 //
 // Minimal use:
-//     #include <replaybench.h>
+//     #include <replay32.h>
 //     void onSample(uint8_t v) { ... your logic ... }
 //     void setup() { Serial.begin(115200); rb::start(); }
 //     void loop()  {

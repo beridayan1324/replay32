@@ -22,12 +22,12 @@ line (two writers interleaving on the board).
 | `drop <n>` | `rb::flush()` | the queue was full and `n` events were lost; a replay of this tape is incomplete |
 | `blob <name> <offset> <hex>` | `rb::blob()` | a binary blob in 48-byte chunks; reassembled by name. Sent again later, the first copy is the start state (`blobs`) and the last one is in `blobsLast` |
 | `knobs NAME=VALUE ...` | `rb::printKnobs()` | the knob values the board (or a replay) ran with |
-| `meta replay tape=<path> label=<label>` | replay driver | first line of a replay output: which tape and which label produced it |
+| `meta replay label=<label> tape=<path>` | replay driver | first line of a replay output: which label and which tape produced it (the path comes last and may contain spaces) |
 | `end` | replay driver | last line of a replay output |
 
 ## Conventions used by the tools
 
-These are configurable in `replaybench.json` (`score`, `evidence`):
+These are configurable in `replay32.json` (`score`, `evidence`):
 
 | stream | meaning |
 |---|---|

@@ -1,6 +1,6 @@
-# Using replaybench in your own project
+# Using replay32 in your own project
 
-This walks through adding replaybench to an existing sketch. The clap switch
+This walks through adding replay32 to an existing sketch. The clap switch
 example ([examples/clap_switch](../examples/clap_switch/)) is a complete
 version of every step.
 
@@ -18,13 +18,13 @@ Look for the point where raw input enters the logic you want to test:
 
 If there is no such function yet, make one: move the hardware read into
 `loop()` (or the callback) and pass the value to a function that does the
-deciding. This is the only refactor replaybench needs, and it usually makes
+deciding. This is the only refactor replay32 needs, and it usually makes
 the code easier to test anyway.
 
 ## 2. Record
 
 ```cpp
-#include <replaybench.h>
+#include <replay32.h>
 
 void setup() {
   Serial.begin(115200);
@@ -126,7 +126,7 @@ between events like on the board.
 If your sketch uses a core function the host shim does not have yet, the
 build tells you; add it to `host/` (and please send it upstream).
 
-## 5. replaybench.json
+## 5. replay32.json
 
 ```json
 {
@@ -173,7 +173,7 @@ was full): flush more often, record less, or raise `RB_QUEUE_LEN`.
 ## 7. Run
 
 ```sh
-python3 path/to/replaybench/tools/rbtune.py init
+python3 path/to/replay32/tools/rbtune.py init
 ```
 
 Check the fidelity line first. Then `report`, `try`, `check`, `diff`, as in

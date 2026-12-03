@@ -1,4 +1,4 @@
-// replaybench host shim — ESP-IDF error type.
+// replay32 host shim — ESP-IDF error type.
 #pragma once
 typedef int esp_err_t;
 #ifndef ESP_OK

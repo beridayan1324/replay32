@@ -1,4 +1,4 @@
-// replaybench host shim — ESP-IDF nvs stats (reported from the in-memory store).
+// replay32 host shim — ESP-IDF nvs stats (reported from the in-memory store).
 #pragma once
 #include <cstddef>
 #include "esp_err.h"

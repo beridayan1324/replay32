@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rbtune: tune a sketch's knobs against recorded tapes, one try at a time.
 
-Run it in a project folder that has a replaybench.json (see the clap_switch
+Run it in a project folder that has a replay32.json (see the clap_switch
 example).  Every try replays the TRAIN tapes through the real firmware with
 some knobs changed, scores the result and keeps it only if it is better.
 The UNSEEN tapes are never used to decide anything; `check` uses them at the
@@ -17,7 +17,7 @@ end to see whether the gain is real or just fitted to the train tapes.
   rbtune.py diff [--apply]        the RB_KNOB lines to change in the sketch
   rbtune.py view [--out FILE]     the run as a self-contained workbench page
 
-State lives in .rbtune/ next to replaybench.json (delete it to start over).
+State lives in .rbtune/ next to replay32.json (delete it to start over).
 Python 3 standard library only; needs g++ (or $CXX) to build the replay.
 """
 import argparse
@@ -49,7 +49,7 @@ def die(msg):
 class Project:
     def __init__(self, path):
         if os.path.isdir(path):
-            path = os.path.join(path, "replaybench.json")
+            path = os.path.join(path, "replay32.json")
         if not os.path.exists(path):
             die(f"no {path}: run in a project folder or pass --project")
         self.dir = os.path.dirname(os.path.abspath(path))
@@ -59,7 +59,7 @@ class Project:
         self.score_cfg = dict(rbscore.DEFAULTS)
         self.score_cfg.update(self.cfg.get("score", {}))
         self.mode = self.score_cfg["mode"]
-        self.root = os.path.normpath(os.path.join(self.dir, self.cfg.get("replaybench", ROOT)))
+        self.root = os.path.normpath(os.path.join(self.dir, self.cfg.get("replay32", ROOT)))
         b = self.cfg.get("binary", os.path.join(STATE_DIR, "replay"))
         if os.name == "nt" and not b.endswith(".exe"):
             b += ".exe"
@@ -72,7 +72,7 @@ class Project:
             files = sorted({os.path.normpath(p) for pat in pats for p in glob.glob(pat)})
             self.sets[name] = [p.replace(os.sep, "/") for p in files]
         if not self.sets["train"]:
-            die("no train tapes (replaybench.json: \"train\")")
+            die("no train tapes (replay32.json: \"train\")")
         os.makedirs(STATE_DIR, exist_ok=True)
 
     # build ---------------------------------------------------------------
@@ -438,7 +438,7 @@ def cmd_status(proj, a):
 def cmd_check(proj, a):
     st = load_state()
     if not proj.sets["unseen"]:
-        die("no unseen tapes (replaybench.json: \"unseen\")")
+        die("no unseen tapes (replay32.json: \"unseen\")")
     proj.build()
     base = proj.run_set("unseen", st["base"], "base")
     best = proj.run_set("unseen", st["best"], "best")
@@ -549,7 +549,7 @@ def cmd_view(proj, a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--project", default=".", help="folder with replaybench.json (default: here)")
+    ap.add_argument("--project", default=".", help="folder with replay32.json (default: here)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init", help="build, then score today's settings")
     p.add_argument("--force", action="store_true", help="start over")

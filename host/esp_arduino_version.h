@@ -1,4 +1,4 @@
-// replaybench host shim — pretend to be arduino-esp32 3.x.
+// replay32 host shim — pretend to be arduino-esp32 3.x.
 #pragma once
 #define ESP_ARDUINO_VERSION_MAJOR 3
 #define ESP_ARDUINO_VERSION_MINOR 3

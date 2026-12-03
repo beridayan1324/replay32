@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score replays against what really happened, and compare settings.
 
-Every replay output starts with "@rb 0 meta replay tape=<tape> label=<label>",
+Every replay output starts with "@rb 0 meta replay label=<label> tape=<tape>",
 so this script finds the tape it came from and compares three things:
 
   truth      what you meant     (stream "expect" in the tape, e.g. a button
@@ -24,7 +24,7 @@ same tape.  With the same settings this is the fidelity check: it should be
 (close to) 100%.  Stretches where the device paused deciding can be marked
 with a stream ("paused 1" / "paused 0") and are left out.
 
-Settings come from replaybench.json in the current folder (key "score"),
+Settings come from replay32.json in the current folder (key "score"),
 from --config, or from the options below.
 
   rbscore.py runs/base/*.tape runs/tuned/*.tape      # one column per label
@@ -78,7 +78,10 @@ class Tape:
                     continue
                 stream, payload = parts[1], parts[2] if len(parts) > 2 else ""
                 if stream == "meta" and payload.startswith("replay ") and not self.meta:
-                    self.meta = dict(kv.split("=", 1) for kv in payload.split()[1:] if "=" in kv)
+                    head, sep, tape = payload[len("replay "):].partition("tape=")   # the path may hold spaces
+                    self.meta = dict(kv.split("=", 1) for kv in head.split() if "=" in kv)
+                    if sep:
+                        self.meta["tape"] = tape
                 elif stream == "knobs" and self.knobs is None:
                     self.knobs = dict(kv.split("=", 1) for kv in payload.split() if "=" in kv)
                 elif stream == "drop":
@@ -380,7 +383,7 @@ def table(cols, mode, file=sys.stdout):
 
 def load_config(path=None):
     cfg = dict(DEFAULTS)
-    p = path or ("replaybench.json" if os.path.exists("replaybench.json") else None)
+    p = path or ("replay32.json" if os.path.exists("replay32.json") else None)
     if p:
         with open(p, encoding="utf-8") as f:
             cfg.update(json.load(f).get("score", {}))
@@ -390,7 +393,7 @@ def load_config(path=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="+", help="replay outputs (or tapes, to score the device itself)")
-    ap.add_argument("--config", help="replaybench.json (default: ./replaybench.json if present)")
+    ap.add_argument("--config", help="replay32.json (default: ./replay32.json if present)")
     ap.add_argument("--mode", choices=["event", "state"])
     ap.add_argument("--detect", help="decision stream")
     ap.add_argument("--expect", help="truth stream")

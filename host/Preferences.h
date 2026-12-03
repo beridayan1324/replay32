@@ -1,4 +1,4 @@
-// replaybench host shim — ESP32 Preferences (NVS) backed by an in-memory store.
+// replay32 host shim — ESP32 Preferences (NVS) backed by an in-memory store.
 //
 // The store is global, so values written by one Preferences object are seen
 // by the next (as on the device).  A replay driver preloads it — e.g. with a

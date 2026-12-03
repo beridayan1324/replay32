@@ -1,4 +1,4 @@
-// replaybench host runtime: virtual clock, recorded-event scheduler, pin
+// replay32 host runtime: virtual clock, recorded-event scheduler, pin
 // state and the tape reader.  Used by a per-project replay driver that
 // #includes the sketch and maps each recorded stream to the sketch function
 // that handled it on the device (see rb_replay.h and ../README.md).

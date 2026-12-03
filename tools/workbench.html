@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>replaybench workbench</title>
+<title>replay32 workbench</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -380,7 +380,7 @@ body { margin: 0; background: var(--mat); }
   </main>
 
   <footer>
-    <span><b>replaybench</b> · record a session on the device once, replay it through the same firmware as often as you like</span>
+    <span><b>replay32</b> · record a session on the device once, replay it through the same firmware as often as you like</span>
     <span id="footRun"></span>
   </footer>
 
@@ -392,14 +392,14 @@ body { margin: 0; background: var(--mat); }
 
 <script>window.RB_RUN = /*RB_RUN*/null;</script>
 <script>
-// replaybench workbench: data adapter.  Builds the `Bench` object the page
+// replay32 workbench: data adapter.  Builds the `Bench` object the page
 // expects from a recorded rbtune run (window.RB_RUN, written by rbview.py).
 // Nothing is simulated here: every result was produced by replaying the real
 // firmware on the tapes; this file only looks the results up.
 (function () {
   'use strict';
   var RUN = window.RB_RUN;
-  if (!RUN) { document.title = 'replaybench: no run data'; return; }
+  if (!RUN) { document.title = 'replay32: no run data'; return; }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var KNOBS = RUN.knobs.map(function (k) {
@@ -495,7 +495,7 @@ body { margin: 0; background: var(--mat); }
       function set(id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; }
       var train = TAPES.filter(function (t) { return !t.unseen; }), unseen = TAPES.filter(function (t) { return t.unseen; });
       var exp = 0; train.forEach(function (t) { exp += t.truth.length; });
-      set('subtitle', 'A <b>replaybench</b> run: tuning <b>' + esc(RUN.project) + '</b> against recorded tapes, no hardware on the desk');
+      set('subtitle', 'A <b>replay32</b> run: tuning <b>' + esc(RUN.project) + '</b> against recorded tapes, no hardware on the desk');
       set('ledeText', (RUN.description ? '<strong>The device:</strong> ' + esc(RUN.description) + ' ' : '') +
         'Each <strong>tape</strong> is a recording of what the board sensed and decided. Claude turns a knob, replays the tuning tapes through the same firmware compiled for the PC, reads what went wrong, and keeps the change only if more decisions come out right.');
       set('runNote', '<b>Recorded run</b>Every number on this page came from replaying the real firmware on the tapes with rbtune' +

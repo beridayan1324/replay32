@@ -1,4 +1,4 @@
-// replaybench: the standard replay driver.
+// replay32: the standard replay driver.
 //
 // A replay driver is a small .cpp file that includes the REAL sketch and says
 // which sketch function handles each recorded input stream:
@@ -12,7 +12,7 @@
 //       });
 //     }
 //
-// Build (from the replaybench folder, one line):
+// Build (from the replay32 folder, one line):
 //     g++ -std=gnu++17 -O2 -ffp-contract=off -DRB_HOST -Isrc -Ihost
 //         path/to/replay/driver.cpp host/rb_host.cpp -o my_replay
 //
@@ -44,7 +44,7 @@
 
 #include "Arduino.h"
 #include "rb_host.h"
-#include <replaybench.h>
+#include <replay32.h>
 
 void setup();
 void loop();
@@ -220,8 +220,9 @@ inline int main(int argc, char** argv, const std::function<void()>& wire) {
   };
 
   if (!sim) {
-    fprintf(out, "@rb 0 meta replay tape=%s label=%s\n", o.tape.c_str(),
-            o.label.empty() ? "-" : o.label.c_str());
+    // The tape path goes last: it may contain spaces.
+    fprintf(out, "@rb 0 meta replay label=%s tape=%s\n", o.label.empty() ? "-" : o.label.c_str(),
+            o.tape.c_str());
     rb::printKnobs(outp);
   }
 

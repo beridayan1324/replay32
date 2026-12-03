@@ -1,4 +1,4 @@
-// replaybench: knobs (tunable constants)
+// replay32: knobs (tunable constants)
 //
 //     RB_KNOB(float,    CLAP_THRESHOLD, 0.30, 0.04, 0.50);   // type, name, default, min, max
 //     RB_KNOB(uint16_t, CLAP_WINDOW_MS, 800,  200,  1000);
