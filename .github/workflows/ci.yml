@@ -11,7 +11,6 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest, python: "3.12", cxx: g++, strict: "--strict-tapes" }
-          - { os: ubuntu-latest, python: "3.9", cxx: g++, strict: "" }
           - { os: macos-latest, python: "3.12", cxx: clang++, strict: "" }
     runs-on: ${{ matrix.os }}
     steps:
@@ -25,6 +24,19 @@ jobs:
         if: matrix.strict != ''
         # Tapes must match byte for byte on the platform that generated them.
         run: python3 tests/selftest.py --strict-tapes
+      - name: README quick start
+        run: bash tests/quickstart.sh
+
+  python39:
+    # The oldest Python the README promises.  setup-python has no 3.9 for
+    # the current Ubuntu runner, so use the official image (it has g++, make).
+    runs-on: ubuntu-latest
+    container: python:3.9
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 --version
+      - name: make test
+        run: make test
       - name: README quick start
         run: bash tests/quickstart.sh
 
