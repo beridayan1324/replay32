@@ -15,7 +15,7 @@ end to see whether the gain is real or just fitted to the train tapes.
   rbtune.py check                 unseen tapes: today's settings vs the best
   rbtune.py compare SPEC...       side by side, e.g. base best "low:CLAP_THRESHOLD=0.2"
   rbtune.py diff [--apply]        the RB_KNOB lines to change in the sketch
-  rbtune.py view [--out FILE]     the run as a self-contained workbench page
+  rbtune.py view [--open]         the run as a self-contained workbench page
 
 State lives in .rbtune/ next to replay32.json (delete it to start over).
 Python 3 standard library only; needs g++ (or $CXX) to build the replay.
@@ -26,6 +26,7 @@ import glob
 import hashlib
 import json
 import os
+import pathlib
 import re
 import shutil
 import statistics
@@ -544,7 +545,12 @@ def cmd_view(proj, a):
     st = load_state()
     proj.build()
     path = rbview.write(proj, st, tries(), a.out)
-    print(f"wrote {path}")
+    url = pathlib.Path(path).resolve().as_uri()
+    print(f"wrote {path}\nopen it in a browser: {url}")
+    if a.open:
+        import webbrowser
+        if not webbrowser.open(url):
+            print("(could not start a browser here: open the link above yourself)")
 
 
 def main():
@@ -570,6 +576,7 @@ def main():
     p.add_argument("--apply", action="store_true")
     p = sub.add_parser("view", help="write the workbench page for this run")
     p.add_argument("--out", default=os.path.join(STATE_DIR, "workbench.html"))
+    p.add_argument("--open", action="store_true", help="open the page in your browser")
     a = ap.parse_args()
     proj = Project(a.project)
     {"init": cmd_init, "report": cmd_report, "try": cmd_try, "status": cmd_status, "check": cmd_check,

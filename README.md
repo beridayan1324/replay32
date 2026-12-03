@@ -52,20 +52,40 @@ same.
 
 ## Quick start
 
-Needs a C++17 compiler (g++ or clang; on Windows MSYS2's MinGW g++) and
-Python 3.9+. No Python packages.
+No board needed. You need git, `make`, a C++17 compiler (g++ or clang) and
+Python 3.9+ (standard library only, nothing to `pip install`):
+
+| | |
+|---|---|
+| Linux, or WSL on Windows | `sudo apt install git g++ make python3` (Debian/Ubuntu) |
+| macOS | `xcode-select --install` |
+| Windows without WSL | install [MSYS2](https://www.msys2.org), open the **MSYS2 UCRT64** shell, then `pacman -S --needed git make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python` |
+
+Then:
 
 ```sh
 git clone https://github.com/beridayan1324/replay32 && cd replay32
-make test                       # builds the example, runs the self-test
+make test                       # builds the example, runs the self-test: "all passed"
 cd examples/clap_switch
-python3 ../../tools/rbtune.py init      # score today's settings
+python3 ../../tools/rbtune.py init      # score today's settings (and check the replay is faithful)
 python3 ../../tools/rbtune.py report    # every wrong decision, with evidence
 python3 ../../tools/rbtune.py try CLAP_WINDOW_MS=570 --why "music beats are ~600 ms apart"
+python3 ../../tools/rbtune.py check     # does the gain hold on tapes the tuning never saw?
+python3 ../../tools/rbtune.py view --open   # the run as a page in your browser
 ```
 
-Or open the folder in Claude Code and ask it to *"tune the clap switch"*.
-[CLAUDE.md](CLAUDE.md) tells it how.
+If your system has no `python3` command, use `python`. On WSL, `view
+--open` may not find a browser: run `explorer.exe .rbtune` and open
+`workbench.html`. After a single try, `check` usually answers *"partly
+holds"*: one knob fixed the train tapes more than the unseen ones. Keep
+trying (`report` shows what is still wrong) and it climbs; the run above
+ends at 92.3% train, 100% unseen. To start over, delete `.rbtune/`.
+
+Or open the folder in [Claude Code](https://claude.com/claude-code) and ask
+it to *"tune the clap switch"*. [CLAUDE.md](CLAUDE.md) tells it how.
+
+Trying it out for someone? [TESTING.md](TESTING.md) is a 15-minute test
+plan with a feedback form.
 
 ## The workflow
 

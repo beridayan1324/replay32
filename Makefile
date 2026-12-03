@@ -9,8 +9,14 @@
 
 CXX      ?= g++
 CXXFLAGS ?= -std=gnu++17 -O2 -ffp-contract=off -Wall -Wextra -Wno-unused-parameter
-PYTHON   ?= python3
 BUILD    := build
+
+# The first of python3 / python that really runs and is 3.9 or newer (the
+# Windows Store "python3" stub does not count).  Override with PYTHON=...
+ifeq ($(origin PYTHON),undefined)
+PYTHON := $(shell for p in python3 python; do $$p -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1 && { echo $$p; break; }; done)
+endif
+NEED_PYTHON = $(if $(PYTHON),,$(error no Python 3.9+ found as python3 or python; install it or pass PYTHON=...))
 
 HOST_SRC := host/rb_host.cpp
 HEADERS  := $(wildcard src/*.h host/*.h host/soc/*.h)
@@ -36,10 +42,10 @@ build/clap_switch_devsim: $(BUILD)/clap_switch_devsim$(EXE)
 endif
 
 tapes: $(BUILD)/clap_switch_devsim$(EXE)
-	$(PYTHON) $(EXAMPLE)/demo/make_tapes.py
+	$(NEED_PYTHON)$(PYTHON) $(EXAMPLE)/demo/make_tapes.py
 
 test: all
-	$(PYTHON) tests/selftest.py
+	$(NEED_PYTHON)$(PYTHON) tests/selftest.py
 
 clean:
 	rm -rf $(BUILD) $(EXAMPLE)/.rbtune

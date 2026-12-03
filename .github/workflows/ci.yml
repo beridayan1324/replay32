@@ -9,18 +9,33 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        include:
+          - { os: ubuntu-latest, python: "3.12", cxx: g++, strict: "--strict-tapes" }
+          - { os: ubuntu-latest, python: "3.9", cxx: g++, strict: "" }
+          - { os: macos-latest, python: "3.12", cxx: clang++, strict: "" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: build
-        run: make CXX=${{ matrix.os == 'macos-latest' && 'clang++' || 'g++' }}
-      - name: self-test
+          python-version: ${{ matrix.python }}
+      - name: make test
+        run: make test CXX=${{ matrix.cxx }}
+      - name: self-test, tapes byte for byte
+        if: matrix.strict != ''
         # Tapes must match byte for byte on the platform that generated them.
-        run: python3 tests/selftest.py ${{ matrix.os == 'ubuntu-latest' && '--strict-tapes' || '' }}
+        run: python3 tests/selftest.py --strict-tapes
+      - name: README quick start
+        run: bash tests/quickstart.sh
+
+  macos-system-python:
+    # What `xcode-select --install` gives you: Apple's python3, no setup-python.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: /usr/bin/python3 --version
+      - name: make test
+        run: make test PYTHON=/usr/bin/python3
 
   windows:
     runs-on: windows-latest
@@ -32,11 +47,11 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          install: make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
-      - name: build
-        run: make
-      - name: self-test
-        run: python tests/selftest.py
+          install: git make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
+      - name: make test
+        run: make test
+      - name: README quick start
+        run: bash tests/quickstart.sh
 
   arduino:
     runs-on: ubuntu-latest
